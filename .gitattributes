@@ -1,0 +1,7 @@
+# Presentation pages are documentation, not application implementation.
+docs/** linguist-documentation
+docs/cheatsheet.html linguist-generated
+# Third-party DOM library distributed with its original license.
+scripts/qa/vendor/** linguist-vendored
+# Binary artwork extracted byte-for-byte from HTML/CSS is not source code.
+site/assets/embedded/** binary

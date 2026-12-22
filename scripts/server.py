@@ -1656,6 +1656,12 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(200, {'pending': False,
                                        'caption': local_caption(job['raw'], language),
                                        'provider': 'local'})
+        if re.fullmatch(r'/assets/embedded/image-[0-9a-f]{16}\.(?:png|jpg|webp|gif|svg)', path):
+            target = ROOT / 'site' / path.lstrip('/')
+            if not target.is_file():
+                return self.send(404, {'error': 'asset_not_found'})
+            mime = {'.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.svg': 'image/svg+xml'}
+            return self.send(200, target.read_bytes(), mime[target.suffix])
         if path in ('/assets/team-artin.jpeg', '/assets/team-sobhan.jpeg', '/assets/team-zeynab.jpeg', '/assets/team-ilmah.jpeg'):
             return self.send(200, (ROOT / 'site' / path.lstrip('/')).read_bytes(), 'image/jpeg')
         if path == '/assets/studio-transparent-art.png':

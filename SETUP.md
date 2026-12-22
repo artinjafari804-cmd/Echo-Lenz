@@ -21,3 +21,13 @@ models/runtime/visual-similarity-analysis/weights/
 OpenCLIP's full index includes `vectors.npy`, `images.jsonl`, `manifest.json` and `validation.json`. The advanced full-image Studio helper also expects identity and annotation metadata referenced by its resolver. Restore those inputs for that branch; weights alone are not sufficient.
 
 The public Pages site is documentation only. Running model inference requires the local backend and model assets. Do not expose a credentialed local development server as a production service without suitable deployment work.
+
+## Try the public fixed-example demo locally
+
+The example does not need model weights or provider keys:
+
+```powershell
+python -m http.server 8000 --directory docs
+```
+
+Open `http://127.0.0.1:8000/demo.html`. It scores real precomputed CLIP vectors for four project illustrations and three fixed descriptions. It does not execute the full model pipeline in the browser. To rebuild those vectors from the original compatible checkpoint, run `python scripts/build_public_demo.py --weights PATH_TO_CHECKPOINT`.
