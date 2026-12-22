@@ -6,6 +6,8 @@ Echo Lenz combines a local image archive, learned representations and a web inte
 
 ## Explore
 
+**Public website: https://artinjafari804-cmd.github.io/Echo-Lenz/**
+
 - [Project overview](docs/index.html)
 - [Bilingual presentation guide and answered questions](docs/cheatsheet.html)
 - [Setup and local data requirements](SETUP.md)
