@@ -5,8 +5,3 @@ docs/cheatsheet.html linguist-generated
 scripts/qa/vendor/** linguist-vendored
 # Binary artwork extracted byte-for-byte from HTML/CSS is not source code.
 site/assets/embedded/** binary
-
-# Explicitly identify the actual Python implementation and HTML entry point.
-# Keep all application languages visible; do not relabel frontend files.
-*.py linguist-language=Python linguist-detectable=true
-site/index.html linguist-language=HTML
