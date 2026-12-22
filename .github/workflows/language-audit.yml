@@ -1,0 +1,38 @@
+name: Audit source languages with GitHub Linguist
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run the official Linguist image against this exact commit
+        run: |
+          docker run --rm -v "$PWD:$PWD" -w "$PWD" \
+            ghcr.io/github-linguist/linguist:latest \
+            github-linguist --json > "$RUNNER_TEMP/languages.json"
+          cat "$RUNNER_TEMP/languages.json"
+      - name: Write the measured language breakdown
+        env:
+          REPORT: ${{ runner.temp }}/languages.json
+        run: |
+          python - <<'PY'
+          import json, os
+          with open(os.environ['REPORT']) as handle:
+              report = json.load(handle)
+          rows = sorted(report.items(), key=lambda item: -item[1]['size'])
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+              summary.write('## Measured source languages\n\nLanguage | Bytes | Share\n---|---:|---:\n')
+              for name, data in rows:
+                  summary.write(f"{name} | {data['size']} | {data['percentage']}%\n")
+          print(json.dumps(report))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linguist-language-report
+          path: ${{ runner.temp }}/languages.json
