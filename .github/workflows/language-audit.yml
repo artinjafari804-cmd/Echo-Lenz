@@ -13,9 +13,18 @@ jobs:
           persist-credentials: false
       - name: Run the official Linguist image against this exact commit
         run: |
-          docker run --rm -v "$PWD:$PWD" -w "$PWD" \
+          set +e
+          docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:$PWD" -w "$PWD" \
             ghcr.io/github-linguist/linguist:latest \
-            github-linguist --json > "$RUNNER_TEMP/languages.json"
+            github-linguist --json > "$RUNNER_TEMP/languages.json" 2> "$RUNNER_TEMP/linguist-error.txt"
+          result=$?
+          cat "$RUNNER_TEMP/linguist-error.txt"
+          if [ "$result" -ne 0 ]; then
+            tail -c 1800 "$RUNNER_TEMP/linguist-error.txt" | while IFS= read -r line; do
+              echo "::error::$line"
+            done
+            exit "$result"
+          fi
           cat "$RUNNER_TEMP/languages.json"
       - name: Write the measured language breakdown
         env:
