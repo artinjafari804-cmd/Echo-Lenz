@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+data/
+**/weights/
+__pycache__/
+*.pyc
+logs/
+tmp/
+.venv/
+*.bin
+*.pt
+*.npy
+*.safetensors

@@ -1,0 +1,26 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const source=fs.readFileSync(new URL('../../site/index.html',import.meta.url),'utf8');
+const start=source.indexOf('function rankMeasuredInternet('),end=source.indexOf('let visualAbort=',start);
+const context={Number,Object};
+vm.runInNewContext(source.slice(start,end)+';this.rank=rankMeasuredInternet;',context);
+const state={internet:[{title:'first'},{title:'best'},{title:'unknown'},{title:'zero'}],visual:{
+ 'internet:0':{overall:42},'internet:1':{overall:91},'internet:2':{overall:null},'internet:3':{overall:0},'internal:cat':{overall:80}},visualPendingKeys:new Set()};
+context.rank(state);
+assert.deepEqual(state.internet.map(row=>row.title),['best','first','zero','unknown']);
+assert.equal(state.visual['internet:0'].overall,91);
+assert.equal(state.visual['internet:1'].overall,42);
+assert.equal(state.visual['internet:2'].overall,0);
+assert.equal(state.visual['internal:cat'].overall,80);
+assert.equal(state.visual['internet:0'].key,'internet:0');
+state.visualPendingKeys.add('internet:1');
+state.visual['internet:1'].overall=99;
+context.rank(state);
+assert.equal(state.internet[0].title,'best','Pending batches must not jump the result order');
+state.visualPendingKeys.clear();
+context.rank(state);
+assert.equal(state.internet[0].title,'first');
+context.rank(state);
+assert.equal(state.internet[0].title,'first','Repeated ranking must remain stable');
+console.log('PASS measured result order, stable ties, zero and unknown scores, preserved chart keys, pending batches');
