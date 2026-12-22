@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="285" viewBox="0 0 1000 285" role="img" aria-labelledby="title desc">
+<title id="title">Measured source languages: Python 48.01 percent</title>
+<desc id="desc">Official GitHub Linguist analysis of commit 166293b. This report is separate from cached GitHub sidebar statistics.</desc>
+<rect width="1000" height="285" rx="18" fill="#0d1117"/>
+<text x="30" y="42" fill="#f0f6fc" font-size="23" font-family="Arial,sans-serif" font-weight="700">Source audit: Python is the largest language</text>
+<text x="30" y="71" fill="#9da7b3" font-size="13" font-family="Arial,sans-serif">Measured by official GitHub Linguist · analyzed commit 166293b · not a sidebar estimate</text>
+<rect x="30.000" y="94" width="451.250" height="25" fill="#3572A5"/>
+<rect x="481.250" y="94" width="435.182" height="25" fill="#e34c26"/>
+<rect x="916.432" y="94" width="31.475" height="25" fill="#f1e05a"/>
+<rect x="947.907" y="94" width="21.847" height="25" fill="#563d7c"/>
+<rect x="969.753" y="94" width="0.247" height="25" fill="#a7c7b2"/>
+<rect x="30" y="145" width="11" height="11" rx="3" fill="#3572A5"/>
+<text x="52" y="158" fill="#f0f6fc" font-size="17" font-family="Arial,sans-serif">Python 48.01%</text>
+<text x="52" y="180" fill="#9da7b3" font-size="12" font-family="Arial,sans-serif">840,127 source bytes</text>
+<rect x="355" y="145" width="11" height="11" rx="3" fill="#e34c26"/>
+<text x="377" y="158" fill="#f0f6fc" font-size="17" font-family="Arial,sans-serif">HTML 46.30%</text>
+<text x="377" y="180" fill="#9da7b3" font-size="12" font-family="Arial,sans-serif">810,211 source bytes</text>
+<rect x="680" y="145" width="11" height="11" rx="3" fill="#f1e05a"/>
+<text x="702" y="158" fill="#f0f6fc" font-size="17" font-family="Arial,sans-serif">JavaScript 3.35%</text>
+<text x="702" y="180" fill="#9da7b3" font-size="12" font-family="Arial,sans-serif">58,599 source bytes</text>
+<rect x="30" y="207" width="11" height="11" rx="3" fill="#563d7c"/>
+<text x="52" y="220" fill="#f0f6fc" font-size="17" font-family="Arial,sans-serif">CSS 2.32%</text>
+<text x="52" y="242" fill="#9da7b3" font-size="12" font-family="Arial,sans-serif">40,674 source bytes</text>
+<rect x="355" y="207" width="11" height="11" rx="3" fill="#a7c7b2"/>
+<text x="377" y="220" fill="#f0f6fc" font-size="17" font-family="Arial,sans-serif">Batchfile 0.03%</text>
+<text x="377" y="242" fill="#9da7b3" font-size="12" font-family="Arial,sans-serif">459 source bytes</text>
+</svg>

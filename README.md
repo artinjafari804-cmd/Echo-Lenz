@@ -13,6 +13,11 @@
 ![OpenCLIP](https://img.shields.io/badge/retrieval-OpenCLIP-a9e5d0)
 ![DINOv2](https://img.shields.io/badge/reranking-DINOv2-cabdff)
 
+[![Measured source-language breakdown](docs/assets/language-audit.svg)](LANGUAGE-AUDIT.md)
+
+**Official Linguist source audit: Python 48.01% · largest source language.**
+[Measured report](LANGUAGE-AUDIT.md) · [Successful audit run](https://github.com/artinjafari804-cmd/Echo-Lenz/actions/runs/51133068989). GitHub's native sidebar may still show its older cached snapshot.
+
 ![Echo Lenz public experience](docs/assets/project-preview.png)
 
 </div>
