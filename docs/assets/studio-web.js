@@ -108,11 +108,30 @@
     }
     return cross / (Math.sqrt(norm*q)||1);
   }
+  async function downloadDino() {
+    const response=await fetch(local('assets/catalog/dinov2-small.onnx'));
+    if(!response.ok)throw Error('DINOv2 failed to load');
+    if(!response.body)return new Uint8Array(await response.arrayBuffer());
+    const reader=response.body.getReader(), chunks=[];
+    let received=0;
+    while(true){
+      const {done,value}=await reader.read();
+      if(done)break;
+      received+=value.byteLength;
+      chunks.push(value);
+      const progress=byId('modelProgress');
+      if(progress)progress.textContent='DINOv2 · '+(received/1e6).toFixed(1)+' / 24.9 MB';
+    }
+    const bytes=new Uint8Array(received);
+    let offset=0;
+    for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.length;}
+    return bytes;
+  }
   async function localDino() {
     const ort = await import('./ort/ort.wasm.min.mjs');
     ort.env.wasm.numThreads=1;
     ort.env.wasm.wasmPaths=local('assets/ort/');
-    const session=await ort.InferenceSession.create(local('assets/catalog/dinov2-small.onnx'),{executionProviders:['wasm']});
+    const session=await ort.InferenceSession.create(await downloadDino(),{executionProviders:['wasm']});
     return async src=>{
       const img=await picture(src);
       const side=Math.min(img.width,img.height)*224/256;
@@ -166,9 +185,22 @@
     if(!sources.length && engine==='dino')engine='quick';
     if(engine!=='quick'){
       const model=engine;
-      let timer;
+      let timer,skip;
+      byId('modelLoading')?.remove();
+      const box=document.createElement('div'), label=document.createElement('span'), quick=document.createElement('button');
+      box.id='modelLoading'; label.id='modelProgress';
+      label.textContent=say('Loading model…','در حال بارگیری مدل…');
+      quick.type='button';quick.textContent=say('Use quick search now','جست‌وجوی سریع');
+      box.append(label,quick);
+      byId('resultsContent')?.before(box);
+      const cancelled=()=>skip(new DOMException('Aborted','AbortError'));
       try{
-        const deadline=new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Model timeout')),65000);});
+        const deadline=new Promise((_,reject)=>{
+          skip=reject;
+          quick.onclick=()=>reject(Error('use quick'));
+          timer=setTimeout(()=>reject(Error('Model timeout')),200000);
+        });
+        signal?.addEventListener('abort',cancelled,{once:true});
         const infer=async()=>{
           const [embed,vectors]=await Promise.all([encoder(model),load(model+'.dat')]);
           const embeddings=[];
@@ -182,10 +214,11 @@
         };
         scores=await Promise.race([infer(),deadline]);
       }catch(error){
-        console.warn('Model unavailable, using quick search',error.message);
-        note=say('Model unavailable. Quick search used. ','مدل در دسترس نبود. جست‌وجوی سریع انجام شد. ');
+        if(signal?.aborted)throw error;
+        if(error.message!=='use quick')console.warn('Model unavailable, using quick search',error.message);
+        note=error.message==='use quick'?'':say('Model unavailable. Quick search used. ','مدل در دسترس نبود. جست‌وجوی سریع انجام شد. ');
         engine='quick';
-      }finally{clearTimeout(timer);}
+      }finally{clearTimeout(timer);box.remove();signal?.removeEventListener('abort',cancelled);}
     }
     if(signal?.aborted)throw new DOMException('Aborted','AbortError');
     if(engine==='quick'){

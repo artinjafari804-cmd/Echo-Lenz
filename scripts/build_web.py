@@ -44,7 +44,7 @@ def studio():
     source = re.sub(r"""["']?""" + team_keys + r"""["']?\s*:\s*(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'),?""", '', source)
     source = source.replace("the project, the team,", "the project,").replace("Projekt, Team oder", "Projekt oder")
     source = source.replace('Echo Lenz — Find What Looks Alike','Echo Lenz | اکو لنز · Image and Text Search')
-    source = one(source, '</head>', '<link rel="stylesheet" href="assets/studio-web.css"><script src="assets/studio-web.js"></script></head>')
+    source = one(source, '</head>', '<link rel="icon" href="assets/embedded/image-9cafd16df7ddc6af.webp"><link rel="stylesheet" href="assets/studio-web.css"><script src="assets/studio-web.js"></script></head>')
     source = one(source, '</footer>', LINKS+'</footer>')
     source = one(source, '<div class="model-switch">', ENGINE+'<div class="model-switch">')
     source = one(source, '<option value="en">English</option>',
@@ -72,6 +72,7 @@ if(!LANGS.includes(activeLang))activeLang='en';""")
     source = one(source, "function visualChart(key,state){", "function visualChart(key,state){if(state?.localOnly)return '';")
     source = one(source, "async function requestVisualSimilarity(state,signal){",
                  "async function requestVisualSimilarity(state,signal){if(state?.localOnly)return;")
+    source = one(source, 'controller.abort(),150000', 'controller.abort(),220000')
     source = source.replace("recentDemoIds.length>40", "recentDemoIds.length>3")
     # Provider-dependent scripts require a private, authenticated server.
     source = re.sub(r'<script src="/(?:face-presets|extra-face|face-renderer|nearby-places|location-share)\.js[^"]*"(?: defer)?></script>', '', source)
@@ -103,8 +104,9 @@ def build(path):
     path.mkdir(exist_ok=True, parents=True)
     assets = path / "assets"
     shutil.copytree(DOCS / "assets", assets, dirs_exist_ok=True)
-    for name in ("studio-polish.css", "search-categories.js"):
-        shutil.copyfile(SITE / name, assets / name)
+    shutil.copyfile(SITE / "search-categories.js", assets / "search-categories.js")
+    css = (SITE / "studio-polish.css").read_text("utf-8").replace("/assets/echo-display.ttf", "echo-display.ttf")
+    (assets / "studio-polish.css").write_text(css, encoding="utf-8", newline="\n")
     for name in ("echo-display.ttf", "echo-display-OFL.txt", "studio-transparent-art.png",
                  "search-soft-calm-v7.mp3", "camera-lens-photoreal-v1.png"):
         shutil.copyfile(SITE / "assets" / name, assets / name)

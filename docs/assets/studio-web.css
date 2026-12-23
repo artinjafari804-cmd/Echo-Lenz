@@ -3,6 +3,8 @@
 #studio .public-engine{margin:12px 0;padding:13px;border:1px solid #93ddff4a;border-radius:14px;background:#1a2138;color:#f2ebff}
 .public-engine label{font-size:13px;font-weight:600}
 #publicEngine{margin:8px 0;padding:9px 12px;width:100%;border:1px solid #8cc4db66;border-radius:8px;background:#10152a;color:#fff;font-size:14px}
+#modelLoading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:12px;color:#c7eafa;font-size:13px;font-variant-numeric:tabular-nums}
+#modelLoading button{border:1px solid #95ddee88;border-radius:10px;padding:10px;background:#1a2138;color:white;cursor:pointer}
 #engineNote{display:block;color:#cad2eb;font-size:12px;line-height:1.55}
 #studio .rank-photo img{object-fit:contain!important}
 #studio .rank-attribution{display:block!important;overflow-wrap:anywhere}
