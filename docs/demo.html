@@ -1,6 +1,22 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Try real OpenCLIP vector similarity on fixed Echo Lenz examples. No account or API key needed."><title>Interactive CLIP demo · Echo Lenz</title><link rel="stylesheet" href="assets/showcase.css"></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenCLIP Image Similarity Demo | Echo Lenz</title>
+<meta name="description" content="Compare four images with three text prompts, then select an image to rank the results again. See cosine similarity scores from real 512-dimensional OpenCLIP vectors.">
+<link rel="canonical" href="https://artinjafari804-cmd.github.io/Echo-Lenz/demo.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="OpenCLIP Image Similarity Demo | Echo Lenz">
+<meta property="og:description" content="Compare four images with three text prompts, then select an image to rank the results again. See cosine similarity scores from real 512-dimensional OpenCLIP vectors.">
+<meta property="og:url" content="https://artinjafari804-cmd.github.io/Echo-Lenz/demo.html">
+<meta property="og:image" content="https://artinjafari804-cmd.github.io/Echo-Lenz/assets/demo-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/showcase.css">
+</head>
+<body>
 <header class="nav"><div class="wrap nav-inner"><a class="brand" href="./">Echo <span>Lenz</span></a><nav class="nav-links" aria-label="Main"><a href="./">Overview</a><a href="cheatsheet.html">Technical guide</a><a href="https://github.com/artinjafari804-cmd/Echo-Lenz">GitHub ↗</a></nav></div></header>
-<main class="wrap"><section class="demo-header"><div class="eyebrow">Try the representation behind the search</div><h1>One query. Four visual references.</h1><p class="lead">Pick a description or an image. Your browser computes cosine similarity using real, precomputed 512-dimensional OpenCLIP embeddings.</p></section>
+<main class="wrap"><section class="demo-header"><div class="eyebrow">Try the representation behind the search</div><h1>OpenCLIP image similarity demo</h1><p class="lead">Try a camera, an espresso machine, or a space observatory. Choose a result to search by image. Your browser computes cosine similarity using real, precomputed 512-dimensional OpenCLIP embeddings.</p></section>
 <div class="demo-layout"><aside class="demo-controls"><label>1. Choose a text query</label><div class="query-buttons" id="queries"></div><h2>2. Or use a result as an image query</h2><p>Select “Search from this image” on a result. The vector changes; the same four references are ranked again.</p><h2>The calculation</h2><pre class="code-block">q = vector / ||vector||
 score = sum(q[i] * image[i])
 sort scores, highest first</pre><p>The decimal is cosine similarity, not a probability or an accuracy percentage.</p><div class="scope"><strong>Demo scope</strong><p>Four existing project illustrations and three fixed prompts. The actual OpenCLIP model generated the vectors locally. No model executes in your browser. This demonstrates similarity scoring, not full-archive retrieval, relevance filtering, DINO reranking, or web search.</p><a class="text-link" href="https://github.com/artinjafari804-cmd/Echo-Lenz/blob/main/scripts/build_public_demo.py">See how these vectors were built ↗</a></div></aside><section aria-label="Ranked demo results"><p id="status" class="status" role="status" aria-live="polite">Loading the example vectors…</p><div id="results" class="demo-results"></div></section></div>

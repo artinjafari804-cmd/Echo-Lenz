@@ -6,7 +6,7 @@
 
 **Visual discovery through images, language, and an inspectable Python pipeline.**
 
-[Try the interactive demo](https://artinjafari804-cmd.github.io/Echo-Lenz/demo.html) · [Project website](https://artinjafari804-cmd.github.io/Echo-Lenz/) · [Local setup](SETUP.md) · [فارسی / English guide](https://artinjafari804-cmd.github.io/Echo-Lenz/cheatsheet.html)
+[Try the interactive demo](https://artinjafari804-cmd.github.io/Echo-Lenz/demo.html) · [Project website](https://artinjafari804-cmd.github.io/Echo-Lenz/) · [معرفی فارسی اکو لنز](https://artinjafari804-cmd.github.io/Echo-Lenz/fa.html) · [Local setup](SETUP.md) · [فارسی / English guide](https://artinjafari804-cmd.github.io/Echo-Lenz/cheatsheet.html)
 
 [![Watchers](https://img.shields.io/github/watchers/artinjafari804-cmd/Echo-Lenz?style=social)](https://github.com/artinjafari804-cmd/Echo-Lenz/watchers)
 ![Python](https://img.shields.io/badge/backend-Python-3776AB?logo=python&logoColor=white)

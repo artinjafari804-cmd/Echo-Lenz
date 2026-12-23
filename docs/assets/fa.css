@@ -1,0 +1,15 @@
+body { font-family: Tahoma, "Segoe UI", sans-serif; line-height: 2; }
+.brand { font-family: system-ui, sans-serif; }
+.eyebrow, h1, .section h2, .window-label { letter-spacing: normal; }
+h1 { font-size: clamp(30px, 3.8vw, 48px); line-height: 1.65; }
+.section h2 { line-height: 1.6; }
+.lead, .card p, .section-head p, .callout p { line-height: 2.1; }
+.small-note, .mini-result p, .window-label, .eyebrow, .stats span { font-size: 12px; }
+.number { font-family: inherit; }
+@media (max-width: 420px) {
+  .nav-inner { gap: 8px; }
+  .nav-links { gap: 10px; }
+  .callout { padding: 20px; }
+  .brand { white-space: nowrap; font-size: 18px; }
+  .stats strong { font-size: 18px; }
+}
