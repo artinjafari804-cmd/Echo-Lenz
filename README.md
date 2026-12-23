@@ -34,6 +34,8 @@ This repository includes the application source, indexing and evaluation utiliti
 
 **Its boundary:** four existing project illustrations and three fixed prompts. It does not execute a neural network in the browser, accept arbitrary text, search the full archive, or run the relevance filters and DINO reranker. The full local application has a separate setup.
 
+[Deploy the public demo to Render](https://render.com/deploy?repo=https://github.com/artinjafari804-cmd/Echo-Lenz) · [FastAPI hosting guide](deploy/README.md)
+
 ## What the local application supports
 
 | Input / capability | What happens |

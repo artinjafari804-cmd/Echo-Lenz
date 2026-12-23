@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://render.com/schema/render.yaml.json
+services:
+  - type: web
+    name: echo-lenz
+    runtime: python
+    plan: free
+    branch: main
+    autoDeployTrigger: "off"
+    buildCommand: python -m pip install -r deploy/requirements.txt && python scripts/check_public_demo.py
+    startCommand: python -m uvicorn deploy.web:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /healthz
