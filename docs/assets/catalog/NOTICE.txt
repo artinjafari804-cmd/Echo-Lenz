@@ -1,0 +1,17 @@
+Echo Lenz web search resources
+
+DINOv2 Small, Meta AI, https://huggingface.co/facebook/dinov2-small
+Source revision ed25f3a31f01632728cabb09d1542f84ab7b0056.
+Modified for Echo Lenz by exporting the CLS embedding at 224 x 224 and
+quantizing linear weights to 8 bits in ONNX. See DINO-LICENSE.txt (Apache 2.0).
+
+ONNX Runtime Web 1.22.0, Microsoft, https://github.com/microsoft/onnxruntime
+Browser runtime files are in ../ort with LICENSE.txt and ThirdPartyNotices.txt.
+
+Open Images V7 validation subset, https://storage.googleapis.com/openimages/web/index.html
+The web index uses selected public annotations (CC BY 4.0) and numerical descriptors
+computed from the corresponding images. Photos load from the original dataset host.
+The source links, author metadata and CC BY 2.0 license links use the records
+distributed with the dataset. These records have not been independently verified.
+https://creativecommons.org/licenses/by/4.0/
+https://creativecommons.org/licenses/by/2.0/

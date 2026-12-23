@@ -8,6 +8,7 @@ __pycache__/
 logs/
 tmp/
 .venv/
+_public/
 *.bin
 *.pt
 *.npy

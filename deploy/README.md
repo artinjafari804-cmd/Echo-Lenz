@@ -2,7 +2,11 @@
 
 [Deploy Echo Lenz to Render](https://render.com/deploy?repo=https://github.com/artinjafari804-cmd/Echo-Lenz)
 
-The Blueprint creates one free Python web service for the English and Persian pages, the guide and the four-image demo. It does not expose the local Studio server, accept image uploads or need API keys. Render assigns the HTTPS hostname. The web service reads `RENDER_EXTERNAL_URL` to build canonical links, alternate-language links, social previews, the sitemap and the robots file.
+The Blueprint serves the browser Studio, guide, project overview and four-image teaching demo. The GitHub Pages build uses the same public Studio. Visitors can select photos on their devices. The public server does not receive them or expose the local Studio API. Render assigns the HTTPS hostname. The web service reads `RENDER_EXTERNAL_URL` to build canonical links, alternate-language links, social previews, the sitemap and the robots file.
+
+The public version uses the original interface with browser search, local collage creation and a built-in help guide. Provider-backed image generation, internet reverse lookup, face services, location services and hosted chat require separate infrastructure and are unavailable here. The Python archive filters and reranking logic are specific to the local application.
+
+The browser index comes from `scripts/export_web_index.py` using the existing local data directory. `scripts/export_web_dino.py` converts [DINOv2 Small](https://huggingface.co/facebook/dinov2-small) to a fixed-size 224 × 224 quantized ONNX encoder. See [model and runtime notices](../docs/assets/catalog/NOTICE.txt). To generate the static site use `python scripts/build_web.py _public` from the repository root.
 
 ## Run locally
 

@@ -5,3 +5,9 @@ docs/cheatsheet.html linguist-generated
 scripts/qa/vendor/** linguist-vendored
 # Binary artwork extracted byte-for-byte from HTML/CSS is not source code.
 site/assets/embedded/** binary
+
+# Preserve model data and the vendored ONNX runtime byte-for-byte.
+docs/assets/catalog/*.dat binary
+docs/assets/catalog/*.onnx binary
+docs/assets/ort/** linguist-vendored -text
+docs/assets/ort/*.wasm binary

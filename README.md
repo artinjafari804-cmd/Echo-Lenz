@@ -6,7 +6,7 @@
 
 **Visual discovery through images, language, and an inspectable Python pipeline.**
 
-[Try the interactive demo](https://artinjafari804-cmd.github.io/Echo-Lenz/demo.html) · [Project website](https://artinjafari804-cmd.github.io/Echo-Lenz/) · [معرفی فارسی اکو لنز](https://artinjafari804-cmd.github.io/Echo-Lenz/fa.html) · [Local setup](SETUP.md) · [فارسی / English guide](https://artinjafari804-cmd.github.io/Echo-Lenz/cheatsheet.html)
+[Search 10,000 photos in Studio](https://artinjafari804-cmd.github.io/Echo-Lenz/#studio) · [Try the interactive demo](https://artinjafari804-cmd.github.io/Echo-Lenz/demo.html) · [Project website](https://artinjafari804-cmd.github.io/Echo-Lenz/) · [معرفی فارسی اکو لنز](https://artinjafari804-cmd.github.io/Echo-Lenz/fa.html) · [Local setup](SETUP.md) · [فارسی / English guide](https://artinjafari804-cmd.github.io/Echo-Lenz/cheatsheet.html)
 
 [![Watchers](https://img.shields.io/github/watchers/artinjafari804-cmd/Echo-Lenz?style=social)](https://github.com/artinjafari804-cmd/Echo-Lenz/watchers)
 ![Python](https://img.shields.io/badge/backend-Python-3776AB?logo=python&logoColor=white)
@@ -21,7 +21,13 @@ You can recognize something without knowing what to call it. Echo Lenz lets you 
 
 This repository includes the application source, indexing and evaluation utilities, and a small public demo that makes the vector-comparison step visible.
 
-## Try it in under a minute
+## Search the archive in your browser
+
+[Open Studio](https://artinjafari804-cmd.github.io/Echo-Lenz/#studio) or [ورود به استودیوی فارسی](https://artinjafari804-cmd.github.io/Echo-Lenz/?lang=fa#studio). Type a description or select a photo and crop it. Automatic mode uses label and title matching for text and DINOv2 Small for images. The first model download is about 40 MB including the runtime and feature index. Quick search compares colors and spatial layout if the model cannot load. Optional OpenCLIP requires a larger external download.
+
+Images are fetched from the public [Open Images validation set](https://storage.googleapis.com/openimages/web/index.html). Each result links to its source and recorded license. The published index contains labels, attribution metadata and compact numerical descriptors. It excludes user uploads and original dataset photos. See [the hosting guide](deploy/README.md) for differences from the local Python application.
+
+## Try the smaller example in under a minute
 
 1. Open the **[interactive demo](https://artinjafari804-cmd.github.io/Echo-Lenz/demo.html)**. No sign-in or API key is needed.
 2. Choose a camera, espresso-machine or observatory description.

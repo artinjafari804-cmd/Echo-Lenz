@@ -3,14 +3,18 @@
 import os
 from pathlib import Path
 import re
+import tempfile
+
+from scripts.build_web import build, PAGES
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse, PlainTextResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 
-DOCS = Path(__file__).resolve().parents[1] / "docs"
-PAGES = "https://artinjafari804-cmd.github.io/Echo-Lenz/"
-PUBLIC_PAGES = {"index.html", "fa.html", "demo.html", "cheatsheet.html"}
+_public = tempfile.TemporaryDirectory(prefix="echo-lenz-web-")
+DOCS = Path(_public.name)
+build(DOCS)
+PUBLIC_PAGES = {"index.html", "about.html", "fa.html", "demo.html", "cheatsheet.html"}
 
 
 def create_app() -> FastAPI:

@@ -21,7 +21,7 @@ class PublicSiteTest(unittest.TestCase):
         self.assertIn(f"Sitemap: {self.origin}/sitemap.xml", robots.text)
         sitemap = self.client.get("/sitemap.xml")
         urls = {e.text for e in ElementTree.fromstring(sitemap.content).findall(".//{*}loc")}
-        self.assertEqual(urls, {self.origin + p for p in ("/", "/fa.html", "/demo.html", "/cheatsheet.html")})
+        self.assertEqual(urls, {self.origin + p for p in ("/", "/about.html", "/fa.html", "/demo.html", "/cheatsheet.html")})
         for url in urls:
             path = url.removeprefix(self.origin)
             page = self.client.get(path, headers={"Host": "not-the-site.invalid"})
@@ -38,6 +38,18 @@ class PublicSiteTest(unittest.TestCase):
         for path in ("/.env", "/.git/config", "/scripts/server.py", "/deploy/web.py",
                      "/assets/%2e%2e/index.html", "/docs", "/openapi.json", "/missing.html"):
             self.assertEqual(self.client.get(path).status_code, 404, path)
+
+    def test_public_studio(self):
+        html = self.client.get("/").text
+        for marker in ('id="searchBtn"', 'id="textQuery"', 'id="fileInput"', 'id="publicEngine"'):
+            self.assertIn(marker, html)
+        self.assertNotRegex(html, r'(?i)our team|href="#team"|id="team"|team-\w+\.jpeg|127\.0\.0\.1:8767')
+        self.assertEqual(self.client.get("/assets/team-artin.jpeg").status_code, 404)
+        catalog = self.client.get("/assets/catalog/index.json").json()
+        self.assertEqual(len(catalog["rows"]), 10000)
+        for key, width in [("clip", 512), ("dino", 384), ("visual", 192)]:
+            data = self.client.get("/assets/catalog/" + key + ".dat")
+            self.assertEqual(len(data.content), 10000 * width)
 
     def test_optional_google_tag(self):
         with patch.dict(os.environ, GOOGLE_SITE_VERIFICATION="public-test_value"):

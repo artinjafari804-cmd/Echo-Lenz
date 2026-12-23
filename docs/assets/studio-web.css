@@ -1,0 +1,14 @@
+#studio .model-switch, #studio #internetConsentWrap, .assistant-settings, #studio #segmentationProviderWrap,
+#studio #onlineSearchHelp,.idea-stat-section {display:none!important}
+#studio .public-engine{margin:12px 0;padding:13px;border:1px solid #93ddff4a;border-radius:14px;background:#1a2138;color:#f2ebff}
+.public-engine label{font-size:13px;font-weight:600}
+#publicEngine{margin:8px 0;padding:9px 12px;width:100%;border:1px solid #8cc4db66;border-radius:8px;background:#10152a;color:#fff;font-size:14px}
+#engineNote{display:block;color:#cad2eb;font-size:12px;line-height:1.55}
+#studio .rank-photo img{object-fit:contain!important}
+#studio .rank-attribution{display:block!important;overflow-wrap:anywhere}
+#studio .rank-attribution summary{cursor:pointer;color:#a6e7ee;padding:10px;font-size:12px}
+#studio .rank-attribution p{padding:0 10px 6px;font-size:12px}
+.public-links{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center;padding:15px 20px;font-size:14px;color:#cadff2}
+.public-links a:hover{text-decoration:underline}
+html[lang=fa] body,html[lang=fa] button,html[lang=fa] textarea{font-family:Tahoma,Arial,sans-serif;letter-spacing:normal}
+html[lang=fa] .hero h1 span{letter-spacing:normal;line-height:1.55;font-size:clamp(34px,4vw,70px)}
